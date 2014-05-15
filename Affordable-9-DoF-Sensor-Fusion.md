@@ -6,6 +6,8 @@ The MPU-6050 has a remarkable innovation called the Digital Motion Processor (DM
 
 The last of the three elements in our revolution is the microcontroller itself. I have chose to work primarily with the [3.3 V 8 MHz Pro Mini](https://www.sparkfun.com/products/11114) Atmega 328P microcontroller since it is small (2 cm x 5 cm), light (2 g), and cheap ([$9 each](https://www.sparkfun.com/products/11114) when purchased by the dozen). I will also use the Arduino Uno which operates at 5 V and 16 MHz, and the [Teensy](www.pjrc.com/teensy). The latter is the epitome of affordable, powerful microcontrollers being of the same size as the Pro Mini, about twice the cost (still cheap), and operating both at 3.3 V and up to 96 MHz processor speed with overclocking. This is overkill for the comparatively easy task of 9 DoF sensor fusion, as we shall see.
 
+Hooking up the MPU-6050 to the Pro Mini is straightforward, only requiring connection of 3.3 V and ground and the SDA and SCL I2C lines (Pro Mini pins A4 and A5, respectively). There are several basic Arduino sketches that can be used to obtain scaled accelerometer and gyro data from the MPU-6050; I will be using and referring to [this sketch](https://github.com/kriswiner/MPU-6050/blob/master/MPU6050IMU.ino).
+
 This is a test to see if I can upload jpg images:
 
 ![](https://cloud.githubusercontent.com/assets/6698410/2987623/68898fee-dc50-11e3-883c-7200d33ff72c.jpg)
