@@ -28,9 +28,5 @@ Figure 3
 
 **Sensor fusion** is a fancy name for error correction and at the highest level works like this.
 
-This is a test to see if I can upload jpg images:
-
-![](https://cloud.githubusercontent.com/assets/6698410/2987623/68898fee-dc50-11e3-883c-7200d33ff72c.jpg)
-
 More to come...
 
