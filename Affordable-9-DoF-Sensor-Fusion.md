@@ -14,9 +14,13 @@ Figure 1
 
 Before we delve into the architecture of the sketch, let's just take a look at some of the results to illustrate what this device can and cannot do. Here is plotted the Yaw, Pitch, and Roll output from a 6 DoF open-source sensor fusion algorithm using the MPU-6050 accelerometer and gyro data as input. Think of an airplane in the sky. The Yaw is the angle between the fuselage and true North, the pitch is the angle the nose makes with respect to the horizontal plane, and the roll is the angle the wings make with respect to the horizontal plane. We can see that the filtered Roll and Pitch are essentially zero for the sensor laying flat on the table and remain so for several minutes. The Yaw is slowly changing (about 1.8 degrees per minute here) due to gyro drift. Despite the drift, the Yaw returns to trend after slight rotations at the ~one minute mark. With only one axis as a frame of reference (gravity), we can specify two reference vectors (one parallel and one perpendicular) relative to the reference direction. That leaves one direction, the Yaw, undetermined. Due to the natural drift of any mechanical gyro, the Yaw will drift unless corrected by a second reference frame standard, like Magnetic North.
 
+![](https://cloud.githubusercontent.com/assets/6698410/2992859/2aeb9888-dc9d-11e3-98f0-c2d41d6b0cb1.jpeg)
+
 Figure 2
 
 The proprietary sensor fusion algorthms in the MPU-6050 DMP do a better job than the simple open-source algorithm as shown here. Again, the Roll and Pitch are unchanging since there are two good reference axes. The Yaw is drifting although at a slower rate (~0.4 degrees per minute) than with the simpler sensor fusion filter. This device also responds quickly to changes in Yaw as seen at the ~one minute mark, returning to the previous Yaw drift trajectory after the excursion. We don't know what is in the proprietary sensor fusion filter used by Invensense but it is doing pretty well. Kudos to Invensense! However, there is still drift which make using this device, even with the improved algorithms in the DMP, as a reference for absolute orientation problematic. For smartphone and tablet orientation, the DMP is programmed to calibrate the acceleration and gyro biases whenever motion stops, so it will keep relative orientation accuracy over short times. But we can do much better than even the multi-talented DMP just by adding one other sensor device to provide a second orthogonal reference vector; the magnetometer.
+
+![](https://cloud.githubusercontent.com/assets/6698410/2992858/276b76f6-dc9d-11e3-8866-eb028e9cf966.jpeg)
 
 Figure 3
 
