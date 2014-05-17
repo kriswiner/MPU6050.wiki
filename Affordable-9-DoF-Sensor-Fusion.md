@@ -16,7 +16,7 @@ The last of the three elements in our revolution is the microcontroller itself. 
 
 Figure 1
 
-Before we delve into the architecture of the sketch, let's just take a look at some of the results to illustrate what this device can and cannot do. Here is plotted the Yaw, Pitch, and Roll output from a 6 DoF open-source sensor fusion algorithm using the MPU-6050 accelerometer and gyro data as input. Think of an a jet in the sky. 
+Before we delve into the architecture of the sketch, let's just take a look at some of the results to illustrate what this device can and cannot do. Here is plotted the Yaw, Pitch, and Roll output from a 6 DoF open-source sensor fusion algorithm using the MPU-6050 accelerometer and gyro data as input. Think of a jet in the sky. 
 
 ![](http://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Plane.svg/200px-Plane.svg.png)
 
