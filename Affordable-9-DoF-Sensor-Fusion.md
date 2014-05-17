@@ -2,7 +2,7 @@ For the individual maker, the last few years have seen a revolution in inertial 
 
 ![](http://playground.arduino.cc/uploads/Main/mpu-6050.jpg)
 
-GY-521 Breakout Board with the MPU-6050 showing the Invensense MPU-605 front and center (made in November 2012), the KB33 voltage regulator, and 2200 Ohm pull-up resistors on the SDA and SDL lines, which are broekn out along with power and ground pins, auxiliary I2C lines, and an interrupt pin.
+**GY-521 Breakout Board** with the MPU-6050 showing the Invensense MPU-6050 front and center (made in December 2011), the KB33 voltage regulator, and 2200 Ohm pull-up resistors on the SDA and SDL lines, which are broken out along with power and ground pins, auxiliary I2C lines, an address pin, and an interrupt pin.
 
 **The MPU-6050** is made by [Invensense](http://www.invensense.com/mems/technology.html) and consists of a MEMS (microelectromechanical system) accelerometer and gyroscope with 16-bit analog-to-digital converters for 60 micro g and 0.01 degree/second precision, respectively. The device was first released at the end of 2010 but is still state-of-the-art being used in the newer MPU-9150 and MPU-9250 devices with embedded magnetometers, which I will discuss later. The MPU-6050 is available in many varieties of [breakout board](https://www.sparkfun.com/products/11028), which can be purchased for as little as $2 each, but is usually found on [Amazon.com](http://www.amazon.com/Kootek-Arduino-MPU-6050-gyroscope-accelerometer/dp/B008BOPN40) for ~$5. An astounding bargain considering the chip itself costs more than $5 in quantities of 100.
 
