@@ -26,7 +26,23 @@ Figure 3
 
 **Magnetometers** are typically Hall-effect sensors that offer three-axis magnetic field measurement with high-precision and accuracy, for example, [the HMC5883L by Honeywell](http://www51.honeywell.com/aero/common/documents/myaerospacecatalog-documents/Defense_Brochures-documents/HMC5883L_3-Axis_Digital_Compass_IC.pdf). These devices come in relatively inexpensive [breakout boards](https://www.sparkfun.com/products/10530), communicate via I2C, and can be easily added to the MPU-6050 to achieve very accurate, absolute orientation as shown here. With the addition of the Magnetic North reference vector to the system, we have three constraints that uniquely determine the orientation of our three axes and it shows: the Yaw, Pitch, and Roll are stable over many minutes within better than one degree precision and, depending on the care in the sensor calibration, as good as a few degrees absolute accuracy. So let's talk about sensor fusion.
 
-**Sensor fusion** is a fancy name for error correction and at the highest level works like this.
+**Sensor fusion** is a fancy name for error correction and at the highest level works like this. We form an estimate of the orientation which is usually represented by a [Quaternion](http://en.wikipedia.org/wiki/Conversion_between_quaternions_and_Euler_angles), which is a fancy four-component vector that contains all the information needed to specify a unique direction in x/y/z space. The gyro output W in radians per second can be thought of as rates of change of this Quaternion:
+
+`dQ/dt = 1/2W or Qt = Qt-1 x (1 + 1/2Wdt)`
+
+for each of the three spatial axes.  Think of Q as our estimate of the sensor orientation. This just says that the rate of change of the Quaternion is half the gyro rate for each axis. Or, in terms useful for numerical integration, the new Quaternion estimate is equal to the old one times a function of the sensor rotation in a small time interval. The error correction comes in by comparing the Quaternion estimate of the acceleration to that measured by the accelerometer:
+
+`Qt = Qt-1 x (1 + 1/2Wdt) + (AQ - Ameas) x beta x dt`.
+
+The estimate of Qt can be iterated to minimize this error term with the adjustable parameter beta controlling the rate of convergence to a stable answer. In practice, reasonable convergence can be achieved in two or three iterations meaning that we would like this error correction or sensor fusion filter to operate at a rate two or three times the output data rate of the sensor. For gyro and accelerometer output rates of 200 Hz, this means we want filter update rates approaching 1 kHz. In order to make use of our Quaternion estimate of orientation it is conventional to transform the four-component vecor into a 3 x 3 rotation matrix, or into even simpler Yaw, Pitch, and Roll rotation angles. The best format will be dictated by ultimate the application of the sensor output. We will use the standard Attitude Heading Reference System (AHRS) reference frame applicable to [aerial navigation](http://en.wikipedia.org/wiki/Conversion_between_quaternions_and_Euler_angles), but there are other reference frames that might be more appropriate.
+
+Note the simple error correction term gets us stable Roll and Pitch values but this orientation estimate will be subject to Yaw drift no matter how fancy the filter is since it lacks a second orthogonal reference vector to constrain the Yaw. With the addition of a magnetometer we can modify our orientation estimate by augmenting the error correction by comparing he Quaternion estimate of magnetic field with that measured by the magnetometer:
+
+`Qt = Qt-1 x (1 + 1/2Wdt) + [(AQ - Ameas) + (MQ - Mmeas)] x beta x dt`.
+
+Now we have an estimate that quickly converges to a unique solution that represents the absolute sensor orientation with respect to a fixed Earth reference frame. The Yaw, Pitch, and Roll values will always return to the same values no matter the intervening motion when the sensor is reoriented in a given direction. 
+
+All 9 DoF sensor fusion filters follow this basic approach but differ in the methods used to either construct the error terms, minimize the error terms, or both. The most common approach, yet also one of the more complicated ones, is the Kalman Filter ([see here](http://www.embedded.com/design/connectivity/4025693/Using-nonlinear-Kalman-filtering-to-estimate-signals) [and here](http://www.scribd.com/doc/54949876/Kalman-Dan-Simon). Although these filters can be highly accurate, they require several matrix inversions and other matrix operations that are relatively expensive for small microcontrollers to handle quickly. In 2010 Sebastian Madgwick developed simple 6 DoF IMU and 9 DoF MARG (Magnetic, Angular Rate, Gravity) sensor fusion algorithms optimized for high filter update rates on small microcontrollers.
 
 More to come...
 
