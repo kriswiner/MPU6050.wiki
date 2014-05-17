@@ -12,11 +12,11 @@ The last of the three elements in our revolution is the microcontroller itself. 
 
 **Hook up of the MPU-6050** to the Pro Mini is straightforward, only requiring connection of 3.3 V and ground and the SDA and SCL I2C lines (Pro Mini pins A4 and A5, respectively). There are usually pull-up resistors on most [breakout boards](http://playground.arduino.cc/Main/MPU-6050) so external ones are usually not required. Some breakout boards even have their own voltage regulator and can handle 5 V power. But the sensor is not 5 V tolerant and it is best to use a logic converter if you are using an Arduino Uno. There are several basic Arduino sketches that can be used to obtain scaled accelerometer and gyro data from the MPU-6050; I will be using and referring to [this sketch](https://github.com/kriswiner/MPU-6050/blob/master/MPU6050IMU.ino).
 
-Before we do anythin else, let's get ourselves oriented. Think of a jet in the sky. 
+Before we do anything else, let's get ourselves oriented. Think of a jet in the sky. 
 
 ![](http://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Plane.svg/200px-Plane.svg.png)
 
-Gravity is down (-z axis). The Yaw is the angle (psi in the diagram) in the horizontal plane between the fuselage and true North, the pitch (theta in the diagram) is the angle the nose makes with respect to the horizontal plane, and the roll is the angle (phi in the diagram) the wings make with respect to the long axis of the jet. 
+Gravity is down (-z axis). The Yaw is the angle (psi in the diagram) in the horizontal plane between the fuselage and true North, the pitch (theta in the diagram) is the angle the nose makes with respect to the horizontal plane, and the roll is the angle (phi in the diagram) of the wings about the long axis of the jet. 
 
 ![](https://cloud.githubusercontent.com/assets/6698410/2992857/23d5eee0-dc9d-11e3-9752-8581eb28215b.jpeg)
 
