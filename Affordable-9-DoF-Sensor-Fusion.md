@@ -40,7 +40,9 @@ Figure 3
 
 `dQ/dt = 1/2W or Qt = Qt-1 x (1 + 1/2Wdt)`
 
-for each of the three spatial axes.  Think of Q as our estimate of the sensor orientation. This just says that the rate of change of the Quaternion is half the gyro rate for each axis. Or, in terms useful for numerical integration, the new Quaternion estimate is equal to the old one times a function of the sensor rotation in a small time interval. The error correction comes in by comparing the Quaternion estimate of the acceleration to that measured by the accelerometer:
+for each of the three spatial axes.  Think of Q as our estimate of the sensor orientation. This just says that the rate of change of the Quaternion is half the gyro rate for each axis. Or, in terms useful for numerical integration, the new Quaternion estimate is equal to the old one times a function of the sensor rotation in a small time interval. 
+
+The error correction comes in by comparing the Quaternion estimate of the acceleration to that measured by the accelerometer:
 
 `Qt = Qt-1 x (1 + 1/2Wdt) + (AQ - Ameas) x beta x dt`.
 
