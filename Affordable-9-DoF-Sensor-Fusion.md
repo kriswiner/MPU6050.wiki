@@ -12,15 +12,17 @@ The last of the three elements in our revolution is the microcontroller itself. 
 
 **Hook up of the MPU-6050** to the Pro Mini is straightforward, only requiring connection of 3.3 V and ground and the SDA and SCL I2C lines (Pro Mini pins A4 and A5, respectively). There are usually pull-up resistors on most [breakout boards](http://playground.arduino.cc/Main/MPU-6050) so external ones are usually not required. Some breakout boards even have their own voltage regulator and can handle 5 V power. But the sensor is not 5 V tolerant and it is best to use a logic converter if you are using an Arduino Uno. There are several basic Arduino sketches that can be used to obtain scaled accelerometer and gyro data from the MPU-6050; I will be using and referring to [this sketch](https://github.com/kriswiner/MPU-6050/blob/master/MPU6050IMU.ino).
 
+Before we do anythin else, let's get ourselves oriented. Think of a jet in the sky. 
+
+![](http://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Plane.svg/200px-Plane.svg.png)
+
+Gravity is down (-z axis). The Yaw is the angle (psi in the diagram) in the horizontal plane between the fuselage and true North, the pitch (theta in the diagram) is the angle the nose makes with respect to the horizontal plane, and the roll is the angle (phi in the diagram) the wings make with respect to the long axis of the jet. 
+
 ![](https://cloud.githubusercontent.com/assets/6698410/2992857/23d5eee0-dc9d-11e3-9752-8581eb28215b.jpeg)
 
 Figure 1
 
-Before we delve into the architecture of the sketch, let's just take a look at some of the results to illustrate what this device can and cannot do. Here is plotted the Yaw, Pitch, and Roll output from a 6 DoF open-source sensor fusion algorithm using the MPU-6050 accelerometer and gyro data as input. Think of a jet in the sky. 
-
-![](http://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Plane.svg/200px-Plane.svg.png)
-
-Gravity is down (-z axis). The Yaw is the angle (psi in the diagram) in the horizontal plane between the fuselage and true North, the pitch (theta in the diagram) is the angle the nose makes with respect to the horizontal plane, and the roll is the angle (phi in the diagram) the wings make with respect to the long axis of the jet. We can see that the filtered Roll and Pitch are essentially zero for the sensor laying flat on the table and remain so for several minutes. The Yaw is slowly changing (about 1.8 degrees per minute here) due to gyro drift. Despite the drift, the Yaw returns to trend after slight rotations at the ~two minute mark. With only one axis as a frame of reference (gravity), we can specify two reference vectors (one parallel and one perpendicular) relative to the reference direction. That leaves one direction, the Yaw, undetermined. Due to the natural drift of any mechanical gyro, the Yaw will drift unless corrected by a second reference frame standard, like Magnetic North.
+I'll get into more detail of what a typical sensor fusion sketch does in a bit; for now let's just take a look at some results to illustrate what the MPU-6050 can and cannot do. Here is plotted the Yaw, Pitch, and Roll output from a 6 DoF open-source sensor fusion algorithm using the MPU-6050 accelerometer and gyro data as input. We can see that the filtered Roll and Pitch are essentially zero for the sensor laying flat on the table and remain so for several minutes. The Yaw is slowly changing (about 1.8 degrees per minute here) due to gyro drift. Despite the drift, the Yaw returns to trend after slight rotations at the ~two minute mark. With only one axis as a frame of reference (gravity), we can specify two reference vectors (one parallel and one perpendicular) relative to the reference direction. That leaves one direction, the Yaw, undetermined. Due to the natural drift of any mechanical gyro, the Yaw will drift unless corrected by a second reference frame standard, like Magnetic North.
 
 ![](https://cloud.githubusercontent.com/assets/6698410/2992859/2aeb9888-dc9d-11e3-98f0-c2d41d6b0cb1.jpeg)
 
