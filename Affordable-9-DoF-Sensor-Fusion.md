@@ -16,7 +16,7 @@ Before we do anything else, let's get ourselves oriented. Think of a jet in the 
 
 ![](http://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Plane.svg/200px-Plane.svg.png)
 
-Gravity is down (-z axis). The Yaw is the angle (psi in the diagram) in the horizontal plane between the fuselage and true North, the pitch (theta in the diagram) is the angle the nose makes with respect to the horizontal plane, and the roll is the angle (phi in the diagram) of the wings about the long axis of the jet. 
+Gravity is down (+z axis). The Yaw is the angle (psi in the diagram) in the horizontal plane between the fuselage and true North, the pitch (theta in the diagram) is the angle the nose makes with respect to the horizontal plane, and the roll is the angle (phi in the diagram) of the wings about the long axis of the jet. 
 
 ![](https://cloud.githubusercontent.com/assets/6698410/2992857/23d5eee0-dc9d-11e3-9752-8581eb28215b.jpeg)
 
