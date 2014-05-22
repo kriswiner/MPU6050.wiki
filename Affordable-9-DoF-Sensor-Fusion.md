@@ -58,5 +58,7 @@ All 9 DoF sensor fusion filters follow this basic approach but differ in the met
 
 I have implemented the open source sensor fusion algorithms for a variety of MARG sensors and have measured their performance using three microcontroller platforms for the sensor fusion filtering: the 3.3 V 8 MHz pro Mini, the 5 V 16 MHz Arduino Uno, and the 3.3 V 24/48/96 MHz Teensy 3.1. The sensor output data rates are compared in Table 1 and the performance characteristics of the filters are shown in Table 2.
 
+[Teble 1](https://cloud.githubusercontent.com/assets/6698410/3049756/079b9710-e167-11e3-8db8-8959c5be4ac8.jpeg)
+
 More to come...
 
