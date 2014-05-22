@@ -38,7 +38,7 @@ Figure 3
 
 **Sensor fusion** is a fancy name for error correction and at the highest level works like this. We form an estimate of the orientation which is usually represented by a [Quaternion](http://en.wikipedia.org/wiki/Conversion_between_quaternions_and_Euler_angles), which is a four-component vector that contains all the information needed to specify a unique direction in x/y/z space. The gyro output W in radians per second can be thought of as rates of change of this Quaternion:
 
-`dQ/dt = 1/2W or Qt = Qt-1 x (1 + 1/2Wdt)`
+`dQ/dt = 1/2W x Q or Qt = Qt-1 x (1 + 1/2Wdt)`
 
 for each of the three spatial axes.  Think of Q as our estimate of the sensor orientation. This just says that the rate of change of the Quaternion is half the gyro rate for each axis. Or, in terms useful for numerical integration, the new Quaternion estimate is equal to the old one times a function of the sensor rotation in a small time interval. 
 
