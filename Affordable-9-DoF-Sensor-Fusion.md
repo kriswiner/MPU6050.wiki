@@ -71,5 +71,8 @@ The [LSM9DS0](http://www.st.com/web/en/catalog/sense_power/FM89/SC1448/PF258556)
 
 The epitome of small-scale sensor integration is represented by the [MPU-9250](http://www.invensense.com/mems/gyro/mpu9250.html) by Invensense. It marries the MPU-6500 acclerometer/gyro, which allows either SPI or fast I2C communication with a host, with the [AK8963](http://www.akm.com/akm/en/product/datasheet1/?partno=AK8963) magnetometer, which allows continuous data output at either 8 or 100 Hz rates and +/-1.5 milliGauss resolution with full-scale range of +/- 48 Gauss, all in a small 3 mm x 3 mm package.
 
+
+![](https://cloud.githubusercontent.com/assets/6698410/3105810/92ae5ab8-e676-11e3-9ed6-42270e555453.jpg)
+
 More to come...
 
