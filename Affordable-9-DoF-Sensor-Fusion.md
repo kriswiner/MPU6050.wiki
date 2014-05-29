@@ -73,6 +73,8 @@ The epitome of small-scale sensor integration is represented by the [MPU-9250](h
 
 
 ![](https://cloud.githubusercontent.com/assets/6698410/3105810/92ae5ab8-e676-11e3-9ed6-42270e555453.jpg)
+_Table 2_
+_Typical sensor fusion rates for the six motion sensor solutions examined here on three microcontroller platforms. The filter update rates depend on the processor speed and top out at a rate limited by the sampling rate chosen._
 
 More to come...
 
