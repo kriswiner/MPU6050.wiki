@@ -71,10 +71,17 @@ The [LSM9DS0](http://www.st.com/web/en/catalog/sense_power/FM89/SC1448/PF258556)
 
 The epitome of small-scale sensor integration is represented by the [MPU-9250](http://www.invensense.com/mems/gyro/mpu9250.html) by Invensense. It marries the MPU-6500 acclerometer/gyro, which allows either SPI or fast I2C communication with a host, with the [AK8963](http://www.akm.com/akm/en/product/datasheet1/?partno=AK8963) magnetometer, which allows continuous data output at either 8 or 100 Hz rates and +/-1.5 milliGauss resolution with full-scale range of +/- 48 Gauss, all in a small 3 mm x 3 mm package.
 
-
-![](https://cloud.githubusercontent.com/assets/6698410/3105810/92ae5ab8-e676-11e3-9ed6-42270e555453.jpg)
+![](https://cloud.githubusercontent.com/assets/6698410/3143880/4ee91e62-ea0e-11e3-821a-30539413cf1f.jpeg)
 _[Table 2]_
 _Typical sensor fusion rates for the six motion sensor solutions examined here on three microcontroller platforms. The filter update rates depend on the processor speed and top out at a rate limited by the sampling rate chosen._
+
+Currently, the table is incomplete. This partly because I haven't finished all the testing and partly because I have yet to implement an averaging method to cut down on the rate jitter. This is especially a problem with the Teensy 3.1 since it is able to update the filter rate much faster than the sample rate and the reportted (unaveraged) filter update rate jumps around as the Teensy waits for the data from the sensors. I will continue to update this table until I am satisfied we have numbers representative of the actual performance.
+
+We can draw a few conclusions from the data as it is so far. The filter update rates for the MPU-6050 accelerometer/gyroscope are faster than those of any of the other sensors with any given microcontroller. This is because there are only two sensors to read, and both are faster than the magnetometers in the other sensors. Another consequence of the absencce of a magnetometer is the filter itself has fewer operations and is, therefore, faster to run.
+
+We can also see that the filter update rates are roughly proportional to the processor speed, which is expected. Even the 8 MHz Pro Mini is capable of reaching filter update rates well above 100 Hz and, with the Mahoney filter, is keeping up with the sensor sample output rates.The Uno at 16 MHz is getting into the ideal filter update rate regime with update rates approaching twice the data sampling rates. The Teensy should be updating the sensor fusion at a much faster rate (~1000 Hz) than necessary; the averaging necessary to show this conclusively is under development.
+
+We haven't discussed accuracy in detail yet, but just on the basis of filter update rate alone, any of these MARG sensor solutions coupled with open-source 9 DoF sensor fusion algorithms run on your fsvorite microcontroller provide adequate performance for all but the most demanding motion sensing tasks. And for a modest total cost of between $20 and %50 depending on (mostly) the choice of sensor and (to a lesser extent) microcontroller.
 
 More to come...
 
