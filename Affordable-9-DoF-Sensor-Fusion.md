@@ -81,7 +81,7 @@ We can draw a few conclusions from the data as it is so far. The filter update r
 
 We can also see that the filter update rates are roughly proportional to the processor speed, which is expected. Even the 8 MHz Pro Mini is capable of reaching filter update rates well above 100 Hz and, with the Mahoney filter, is keeping up with the sensor sample output rates.The Uno at 16 MHz is getting into the ideal filter update rate regime with update rates approaching twice the data sampling rates. The Teensy should be updating the sensor fusion at a much faster rate (~1000 Hz) than necessary; the averaging necessary to show this conclusively is under development.
 
-We haven't discussed accuracy in detail yet, but just on the basis of filter update rate alone, any of these MARG sensor solutions coupled with open-source 9 DoF sensor fusion algorithms run on your favorite microcontroller provide adequate performance for all but the most demanding motion sensing tasks. And for a modest total cost of between $20 and $50 depending on (mostly) the choice of sensor and (to a lesser extent) microcontroller.
+We haven't discussed accuracy in detail yet, but just on the basis of filter update rate alone, any of these MARG sensor solutions coupled with open-source 9 DoF sensor fusion algorithms run on your favorite microcontroller provide adequate performance for all but the most demanding motion sensing tasks. And all for a modest total cost of between $20 and $50 depending on (mostly) the choice of sensor and (to a lesser extent) microcontroller.
 
 More to come...
 
