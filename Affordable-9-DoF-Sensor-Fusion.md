@@ -71,7 +71,7 @@ The [LSM9DS0](http://www.st.com/web/en/catalog/sense_power/FM89/SC1448/PF258556)
 
 **The epitome of small-scale sensor integration** is represented by the [MPU-9250](http://www.invensense.com/mems/gyro/mpu9250.html) by Invensense. It marries the MPU-6500 accelerometer/gyro, which allows either SPI or fast I2C communication with a host, with the [AK8963](http://www.akm.com/akm/en/product/datasheet1/?partno=AK8963) magnetometer, which allows continuous data output at either 8 or 100 Hz rates and +/-1.5 milliGauss resolution with full-scale range of +/- 48 Gauss, all in a small 3 mm x 3 mm package.
 
-![](https://cloud.githubusercontent.com/assets/6698410/3422507/1fb58038-ff47-11e3-991a-3226dc6edc0c.jpeg)
+![](https://cloud.githubusercontent.com/assets/6698410/3422509/89129b56-ff47-11e3-8371-f22d3d496d9f.jpeg)
 _[Table 2]_
 _Typical sensor fusion rates for the six motion sensor solutions examined here on four microcontroller platforms. The filter update rates depend on the processor speed and top out at a rate limited by the sampling rate and averaging methods chosen._
 
