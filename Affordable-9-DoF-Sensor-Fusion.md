@@ -71,7 +71,7 @@ The [LSM9DS0](http://www.st.com/web/en/catalog/sense_power/FM89/SC1448/PF258556)
 
 **The epitome of small-scale sensor integration** is represented by the [MPU-9250](http://www.invensense.com/mems/gyro/mpu9250.html) by Invensense. It marries the MPU-6500 accelerometer/gyro, which allows either SPI or fast I2C communication with a host, with the [AK8963](http://www.akm.com/akm/en/product/datasheet1/?partno=AK8963) magnetometer, which allows continuous data output at either 8 or 100 Hz rates and +/-1.5 milliGauss resolution with full-scale range of +/- 48 Gauss, all in a small 3 mm x 3 mm package.
 
-![](https://cloud.githubusercontent.com/assets/6698410/3416480/38dd8508-fe2d-11e3-9731-0ec300a3a8c6.png)
+![](https://cloud.githubusercontent.com/assets/6698410/3422507/1fb58038-ff47-11e3-991a-3226dc6edc0c.jpeg)
 _[Table 2]_
 _Typical sensor fusion rates for the six motion sensor solutions examined here on four microcontroller platforms. The filter update rates depend on the processor speed and top out at a rate limited by the sampling rate and averaging methods chosen._
 
@@ -95,7 +95,7 @@ Let's talk about accuracy and stability. Absolute orientation with respect to a 
 
 ![](https://cloud.githubusercontent.com/assets/6698410/3418693/8bd3fd9a-fe4c-11e3-9468-eed8a365dfc0.jpeg)
 
-_Figure 4 Yaw, pitch and roll from an MPU-9250 using Madgwick's sensor fusion algorithm running on a 96 MHz Teensy 3.1 at a filter update rate of 2000 Hz. Data was collected over a half-hour period._
+_Figure 5 Yaw, pitch and roll from an MPU-9250 using Madgwick's sensor fusion algorithm running on a 96 MHz Teensy 3.1 at a filter update rate of 2000 Hz. Data was collected over a half-hour period._
 
 The data are captured from the initialization of the device to the end of 1800 seconds of continuous run time where periodically I picked up the breadboard containing the controller and MPU-9250 and moved around the room and waved it about. The goal was to measure stability of the output over a reasonable use time and determine how reproducibly the device returned to its reference orientation when placed back at the edge of my desk. We can see that after each excusrion, lasting anywhere from 10 seconds to nearly a minute, where I tried to simulate vigorous motion the device returned very rapidly to its reference orientation readings, which at the edge of my desk were 131 degrees yaw, and 0 degrees pitch and roll. The relative error of the static readings is less than one degree; the slight upward tilt of the yaw is likely due to imprecise placement of the device at the edge of my desk after the last excursion. My interpretation of this experiment is that the reltive orientation achievable is a degree or less in each direction and is very stable to all kinds of intervening movement.
 
