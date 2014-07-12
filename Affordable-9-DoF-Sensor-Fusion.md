@@ -95,7 +95,7 @@ _"The device also integrates a new three-axis magnetometer, which features an al
 
 You can buy(!) the entire report [here](http://www.systemplus.fr/device-type/imu/).
 
-Let's talk about performance. One of the most important performance figures of merit is the sensor fusion filter rate. This determines how quickly the iteration to a stable quaternion is achieved and, as you might imagine, depends more on processor speed and the sensor fusion algorithm than the details of the motion sensor.
+Let's talk about **performance**. One of the most important performance figures of merit is the sensor fusion filter rate. This determines how quickly the iteration to a stable quaternion is achieved and, as you might imagine, depends more on processor speed and the sensor fusion algorithm than the details of the motion sensor.
 
 ![](https://cloud.githubusercontent.com/assets/6698410/3424919/b143735c-ffec-11e3-851d-6b44bf98cb73.png)
 _[Table 2]_
