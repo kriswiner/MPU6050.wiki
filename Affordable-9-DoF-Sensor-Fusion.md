@@ -117,7 +117,7 @@ At the highest processor speeds, the update rates are far higher than the data s
 
 As you can see, I have also started to experiment with using another ARM processor, the STM32F401 which runs at 84 MHz and has a single-precision floating point engine embedded in the core. It is performing even better with the MPU-6050 than the Teensy 3.1. I am working on getting timing data for the other sensors. It is a bit harder to program than the Teensy 3.1 using Teensyduino, the Arduino-like programming created and maintained by Paul Stoffregen at [pjrc.com/Teensy](http://www.pjrc.com/teensy/) but it is one of a family of inexpensive and very powerful ARM micrcontrollers perfectly suited to sensor fusion and motion control.
 
-Let's talk about accuracy and stability. Absolute orientation with respect to a fixed Earth reference frame is a solved problem. The simple open-source 9-axis sensor fusion algorithms achieve this goal but with what accuracy? Below is a plot of the performance of the MPU-9250 9-axis motion sensor running Madgwick's sensor fusion filter using the Teensy 3.1 operating at clock speed of 96 MHz, which achieves average sensor fusion filter update rates of 2000 Hz.
+Let's talk about **accuracy and stability**. Absolute orientation with respect to a fixed Earth reference frame is a solved problem. The simple open-source 9-axis sensor fusion algorithms achieve this goal but with what accuracy? Below is a plot of the performance of the MPU-9250 9-axis motion sensor running Madgwick's sensor fusion filter using the Teensy 3.1 operating at clock speed of 96 MHz, which achieves average sensor fusion filter update rates of 2000 Hz.
 
 ![](https://cloud.githubusercontent.com/assets/6698410/3418693/8bd3fd9a-fe4c-11e3-9468-eed8a365dfc0.jpeg)
 
