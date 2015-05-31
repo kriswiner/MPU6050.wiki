@@ -21,7 +21,7 @@ The testing here shall be rather simple but practically useful. We want to chara
 
 The sensors do not allow identical settings of sample data rate, filtering, etc., but we tried to get close enough not to bias the comparisons too much. Let's start with the easiest comparisons, the pressure sensors. It is difficult to use the same settings since each of these sensors uses a different strategy to reduce noise. Here is a table of the relevant settings for the test:
 
-[Pressure sensor test settings](https://cloud.githubusercontent.com/assets/6698410/7903570/7acdf3ea-0795-11e5-93cf-ef3f2fda1e77.jpg)
+![Pressure sensor test settings](https://cloud.githubusercontent.com/assets/6698410/7903570/7acdf3ea-0795-11e5-93cf-ef3f2fda1e77.jpg)
 
 Pressure sensor test settings
 
