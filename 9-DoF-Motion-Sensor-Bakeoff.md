@@ -1,0 +1,1 @@
+Since I wrote about Affordable Sensor Fusion almost a year ago I have made sufficient progress in my continuing studies of motion sensors and sensor fusion to warrant another article.
