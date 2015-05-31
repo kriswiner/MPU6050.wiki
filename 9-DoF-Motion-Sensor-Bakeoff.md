@@ -19,7 +19,12 @@ In some sense we are asking, which is the "best" accelerometer, gyro, magnetomet
 
 The testing here shall be rather simple but practically useful. We want to characterize the random or white noise associated with each sensor at rest, and the drift of the sensor output over time. These are of practical importance since motion sensor data are often integrated to get position or as part of a PID (proportion, integral, differential) error correction algorithm. White noise or jitter limits the inherent accuracy of the sensor measurements while drift will introduce large errors in orientation and position estimates rather quickly.
 
-The sensors do not allow identical settings of sample data rate, filtering, etc., but we tried to get close enough not to bias the comparisons too much. Let's start with the easiest comparisons, the pressure sensors.
+The sensors do not allow identical settings of sample data rate, filtering, etc., but we tried to get close enough not to bias the comparisons too much. Let's start with the easiest comparisons, the pressure sensors. It is difficult to use the same settings since each of these sensors uses a different strategy to reduce noise. Here is a table of the relevant settings for the test:
 
+[Pressure sensor test settings](https://cloud.githubusercontent.com/assets/6698410/7903570/7acdf3ea-0795-11e5-93cf-ef3f2fda1e77.jpg)
+
+Pressure sensor test settings
+
+Most pressure sensors use oversampling to internally average the pressure (and temperature) befire it is read out by the microcontroller. The Bosch BMP280 also has a low-pass filter in addition to simple averaging which reduces noise quite effectively. The tradeoff is a rather long standby time while the sensor processes the data. For most altimetry, a ~10 Hz rate is probably sufficient, but there is definitely a trade-off between low-noise and sample rate.
 
 More to come...
