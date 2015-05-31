@@ -23,7 +23,7 @@ The sensors do not allow identical settings of sample data rate, filtering, etc.
 
 ![Pressure sensor test settings](https://cloud.githubusercontent.com/assets/6698410/7903570/7acdf3ea-0795-11e5-93cf-ef3f2fda1e77.jpg)
 
-Pressure sensor test settings
+**Pressure sensor test settings**
 
 Most pressure sensors use oversampling to internally average the pressure (and temperature) before it is read out by the microcontroller. The Bosch BMP280 also has a low-pass filter in addition to simple averaging which reduces noise quite effectively. The tradeoff is a rather long standby time while the sensor processes the data. For most altimetry, a ~10 Hz rate is probably sufficient, but there is definitely a trade-off between low-noise and sample rate.
 
