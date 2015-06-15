@@ -3,7 +3,7 @@ Since I wrote about [Affordable 9 DoF Sensor Fusion](https://github.com/kriswine
 The pressure sensors are Measurement Specialties' [MS5637](http://www.meas-spec.com/product/pressure/MS5637-02BA03.aspx), ST Microelectronics' [LPS25H](http://www.st.com/web/catalog/sense_power/FM89/SC1316/PF255230?icmp=pf255230_pron_pr_feb2014), Bosch's [BMP280](http://www.bosch-sensortec.com/en/homepage/products_3/environmental_sensors_1/bmp280/bmp280), and Invensense's [ICM20732](http://www.invensense.com/products/7-axis/) new 7-axis (accel/gyro/pressure sensor) motion sensor.
 
 ![Pressure Sensor Test Board](https://cloud.githubusercontent.com/assets/6698410/7903296/0e2c87fa-078c-11e5-9e4d-6aa5ee329af9.jpg)
-**[Pressure senor test board](https://www.oshpark.com/shared_projects/n9svR8Cx) used in this study:** _(clockwise from top left)_ MS5637, ICM20732 (evaluation sample), BMP280, and LPS25H.
+**[Pressure sensor test board](https://www.oshpark.com/shared_projects/n9svR8Cx) used in this study:** _(clockwise from top left)_ MS5637, ICM20732 (evaluation sample), BMP280, and LPS25H.
 
 The 9 D0F motion sensors are Invensense's [MPU9250](http://store.invensense.com/ProductDetail/MPU9250-InvenSense-Inc/487537/), ST Microelectronics' [LSM9DS0](http://www.st.com/web/en/catalog/sense_power/FM89/SC1448/PF258556), Maxim Integrated's [MAX21100](http://www.maximintegrated.com/en/products/analog/sensors-and-sensor-interface/MAX21100.html) (no magnetometer), and Bosch's [BMX055](http://www.bosch-sensortec.com/en/homepage/products_3/9_axis_sensors_5/ecompass_2/bmx055_1/bmx055).
 
