@@ -29,6 +29,7 @@ The sensors do not allow identical settings of sample data rate, filtering, etc.
 
 The results of a simple test of the jitter or white noise from these four pressure sensors is shown below.
 
-
+![pressure data](https://cloud.githubusercontent.com/assets/6698410/8223875/c4fcb938-1532-11e5-926c-d0e465da9d50.jpg)
+Pressure data from the MS5637, LPS25H, BMP280, and ICM220732
 
 More to come...
