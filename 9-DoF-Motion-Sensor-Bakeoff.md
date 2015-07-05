@@ -84,7 +84,7 @@ The last item in our 9 DoF sensor bakeoff is **the accelerometer**. The accelero
 
 ![accelerometer drift](https://cloud.githubusercontent.com/assets/6698410/8510443/6f59c0b0-2299-11e5-8afd-0b1321f31bfa.jpg)
 
-_Blown up z-axis traces of the MPU9250 = Iz, BMX055 = Bz, MAX21100 = Mz, and LSM9DS0 = Lz). Ideal values would be 1000, 980, 1020, and 1040 mg, respectively. Plot shows milli Gauss versus seconds with the sensor at rest._
+_Blown up z-axis traces of the MPU9250 = Iz, BMX055 = Bz, MAX21100 = Mz, and LSM9DS0 = Lz). Ideal values would be 1000, 980, 1020, and 1040 mg, respectively. Plot shows milli g versus seconds with the sensor at rest._
 
 
 The traces cover about 30 minutes of data, enough to see the main trends. The traces are again offset by 20 mg for clarity. The average deviations from the ideal values of 1000, 980, 1020, and 1040 mg of the z-axis accelerations measured for the MPU9250, BMX055, MAX21100, and LSM9DS0 are 0, +10, +8, and 0 mg, respectively. At worst this deviation is 0.5% of the 2 g full scale. Very impressive! There is almost no drift except in the case of the MAX21100 where a linear fit shows a slope of 1.2 microg per second or 4 mg per hour; the drift rates of the other three accelerometers is 0.2 microg per second. Despite the disparate drift results, the accelerometers show a standard deviation or jitter of 2, 7, 3, and 3 mg for the MPU9250, BMX055, MAX21100, and LSM9DS0, respectively. The BMX055 has the largest jitter as can plainly be seen in the figure. This result is somewhat disappointing since the BMX055 gyro and magnetometer seem to behave pretty well.
