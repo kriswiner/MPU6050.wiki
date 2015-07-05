@@ -51,6 +51,14 @@ There are more or less application-specific tradeoffs with respect to device foo
 
 Let's repeat our simple test of jitter and drift for the three magnetometers on our test board, the [AK8963C](http://www.akm.com/akm/en/product/datasheet1/?partno=AK8963) embedded inside the MPU9250, the [BMM150](http://www.bosch-sensortec.com/en/homepage/products_3/3_axis_sensors/geomagnetic_sensors_3/bmm150/bmm150) embedded inside the BMX055, and the [LIS3MDL](http://www.st.com/web/catalog/sense_power/FM89/SC1449/PF255198) (?) embedded inside the LSM9DS0.
 
+https://cloud.githubusercontent.com/assets/6698410/8509528/dae75848-225c-11e5-9831-09bdfa687bce.jpg
+
+_Jitter and drift for the three magnetometers embedded in the 9 DoF motion sensors tested here: the MPU9250, BMX055, and LSM9DS0._
+
+There are couple of interesting things to observe in the data. Firstly, the orientation of the magnetometers is not the same. The MPU9250 and LSM9DS0 (yellow and light blue at the top, respectively) have their positive z-axes pointed down on our test board while the BMX055 (brown at the bottom) has its positive z-axis pointed up. Even though each magnetometer has been bias calibrated by measuring the minimum/maximum excursion on each axis during a figure-eight motion on startup to allow recentering of the respective response surfaces on the origin, the BMX055 reads a very different value for the z-axis magnetic field (~-440 mG) compared to the average z-axis magnetic fields of measured by the MPU9250 and LSM9DS0 (~320 mG). There could be at least two reasons for this. One, the BMX055 magnetometer doesn't measure magnetic fields like the other two sensors. It measures a 13-bit output on the X/Y axes and a 15-bit output on the z-axis and the resistance of the Hall sensor plate. These four data are combined in software through a wickedly complicated set of formulae to produce 3-axis, temperature-compensated 16-bit magnetic fields. It is possible that when I transcribed the formulae from the Bosch application program I made a mistake. Secondly, the response of the three axes is likely to be different and a second bias calibration is needed to spherize (rescale) the response to make it equal along all three axes. In other words, in addition to being centered off the origin, the response surface is likely to be non-spherical as well with no calibration. Interestingly, the y-axis field recorded by the three sensors is essentially the same.
+
+According to the National Oceanic and Atmospheric Administration [website](http://www.ngdc.noaa.gov/geomag/magfield.shtml), the magnetic fields for my area should be 226 mG North, 55 mG East, and -426 mG down. In this light, the Bosch magnetic sensor seems to be doing very well. The LSM9DS0 and MPU9250 are both low by 25%
+
 
 
 
