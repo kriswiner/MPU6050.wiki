@@ -8,24 +8,26 @@ This data was taken by spewing properly-scaled (mG) Mx, My, and Mz values to my 
 **Hard iron biases** are typically the largest and the easiest errors to correct for. The simplest way to correct for them is to record a bunch of magnetometer data as the sensor is moved slowly in a figure eight pattern and keep track of the minimum and maximum field measured in each of the six principal directions; +/- Mx, +/- My, +/- Mz. Once the min/max values along the three axes is known, the average can be subtracted from the subsequent data which amounts to re-centering the response surface on the origin. here is what the code to do this looks like:
 
 `
-    void magcalMPU9250(float * dest1, float * dest2) 
-    {
-    uint16_t ii = 0, sample_count = 0;
-    int32_t mag_bias[3] = {0, 0, 0}, mag_scale[3] = {0, 0, 0};
-    int16_t mag_max[3] = {0xF000, 0xF000, 0xF000}, mag_min[3] = {0x7FFF, 0x7FFF, 0x7FFF}, mag_temp[3] = {0, 0, 0};
+
+
+     void magcalMPU9250(float * dest1, float * dest2) 
+     {
+     uint16_t ii = 0, sample_count = 0;
+     int32_t mag_bias[3] = {0, 0, 0}, mag_scale[3] = {0, 0, 0};
+     int16_t mag_max[3] = {0xF000, 0xF000, 0xF000}, mag_min[3] = {0x7FFF, 0x7FFF, 0x7FFF}, mag_temp[3] = {0, 0, 0};
  
-    Serial.println("Mag Calibration: Wave device in a figure eight until done!");
-    delay(4000);
+     Serial.println("Mag Calibration: Wave device in a figure eight until done!");
+     delay(4000);
   
-    sample_count = 128;
-    for(ii = 0; ii < sample_count; ii++) {
-    MPU9250readMagData(mag_temp);  // Read the mag data   
-    for (int jj = 0; jj < 3; jj++) {
+     sample_count = 128;
+     for(ii = 0; ii < sample_count; ii++) {
+     MPU9250readMagData(mag_temp);  // Read the mag data   
+     for (int jj = 0; jj < 3; jj++) {
       if(mag_temp[jj] > mag_max[jj]) mag_max[jj] = mag_temp[jj];
       if(mag_temp[jj] < mag_min[jj]) mag_min[jj] = mag_temp[jj];
-    }
-    delay(135);  // at 8 Hz ODR, new mag data is available every 125 ms
-    }
+     }
+     delay(135);  // at 8 Hz ODR, new mag data is available every 125 ms
+     }
 
     // Get hard iron correction
     mag_bias[0]  = (mag_max[0] + mag_min[0])/2;  // get average x mag bias in counts
@@ -56,6 +58,13 @@ This function is so simple I trust everyone can see what is going on. The min/ma
 
 ![MPU9250 offset bias correction](https://cloud.githubusercontent.com/assets/6698410/8768653/1871fe98-2e3d-11e5-82cd-e818b4662927.jpg)
 
-_The MPU9250 magnetometer data after subtraction of the three axial offset biases determined from the calibration function above. The subtracted values are -406.1, -3.5, and -121.6 mG in the x, y, and z directions, respectively. The response surface is startng to look a lot more like a sphere!_
+_The MPU9250 magnetometer data after subtraction of the three axial offset biases determined from the calibration function above. The subtracted values are -406.1, -3.5, and -121.6 mG in the x, y, and z directions, respectively. The response surface is starting to look a lot more like a sphere!_
 
-These offset biases are then subtracted from the magnetometer data taken  during use to re-center the response surface and get a more accurate magnetic field measurement. This procedure can be done every time the device is powered on or it can be done once and the bias values stored in the operating sketch or off-sensor on an EEPROM for loading at startup. This works because the bias values really represent inherent deviations of the sensor in its final board-mounted configuration and don't change with different environments.
+These offset biases are then subtracted from the magnetometer data taken  during use to re-center the response surface and get a more accurate magnetic field measurement. This procedure can be done every time the device is powered on or it can be done once and the bias values stored on the host in the operating sketch or off-sensor on an EEPROM for loading at startup. This works because the bias values really represent inherent deviations of the sensor in its final board-mounted configuration and don't change with different environments.
+
+There is one more use to which we can put this min/max calibration data and that is in re-scaling the axial response to make is even more spherical. This is the soft iron correction people talk about and to do it right means deconstructing the response surface into its elliptical principle axes and devising a 3 x 3 corrections matrix to transform the general ellipsoidal response surface into a spherical one (see [here](http://diydrones.com/profiles/blogs/advanced-hard-and-soft-iron-magnetometer-calibration-for-dummies) and [here](http://diydrones.com/profiles/blogs/advanced-hard-and-soft-iron-magnetometer-calibration-for-dummies).
+We will do something not quite as sophisticated but in the same spirit. We will take the min/max values already computed and use them to rescale the magnetometer data to equalize the response along the three axes. This is done in the last few lines of the calibration function above where a scale factor is calculated by taking the ratio of the average max - min along each axis and the average of all three axes. This means that an axis where the max - min is large has its magnetic field reduced and an axis that under measures the field with respect to the other axes has its magnetic field values increased.This is just a simple orthogonal rescaling, equivalent to a diagonalized 3 x 3 calibration matrix but it allows some additional correction for scale bias. When applied to the MPU9250 we calculate scale biases of 0.96, 1.01, and 1.03 or the x, y and z axes, respectively. These are not huge but even a four percent scale error will show up as several degrees of heading error. And the cost of correcting for scale bias in this way is small, so why not? Especially compared to the much more mathematically-formidable ellipsoidal error corrections employed in the most sophisticated algorithms. The result of rescaling the MPU9250 magnetometer data is shown below:
+
+![MPU9250 offset + scale calibration](https://cloud.githubusercontent.com/assets/6698410/8768879/e0b97a60-2e43-11e5-9ecc-51d5c9e610fc.jpg)
+
+_The MPU9250 magnetometer response after offset and scaling bias corrections. The  1 - 4% scaling errors hardly seem to make a difference on first look but the response surface is a bit more ideal afterwards. There is still an ellipsoidal skew to the response surface that can only be removed with matrix mechanics._
