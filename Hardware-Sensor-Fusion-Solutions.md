@@ -20,7 +20,7 @@ At the 120 second mark, I rotated the breadboard (sensor) by ninety degrees. The
 Here is a plot of the estimated heading change as a function of time for the same experiment.
 
 ![Delta heading Max21100](https://cloud.githubusercontent.com/assets/6698410/8645087/2d1be1a4-28f9-11e5-826a-be7fee2f49fb.jpg)
-_The heading changes should be 90 +/- 1 degree; deviations are a measure of the quality of the sensor fusion solution._
+_The heading changes should be 90 +/- 1 degree; deviations are a measure of the quality of the sensor (data and) fusion solution._
 
 Both the Madgwick sensor fusion filter and the MAX21100 motion merging engine are doing an excellent job here. The ideal change in heading solution after each of the six ninety degree turns would be 90 degrees, of course! And after the last jostling we should expect the difference should be zero if the heading returns to where it was before the breadboard was picked up and waved about. You can see clearly how well each of these sensor fusion solutions does.  The standard deviation of the difference between averaged headings for each turn (after a few seconds of initial settling) is 2.2 degrees for Madgwick and 4.3 degrees for the MAX21100 motion merging engine. That is, the average change in heading when the sensor is rotated by ninety degrees is 90.2 +/- 2.2  and 89.0 +/- 4.3 degrees for the software and hardware sensor fusion filters, respectively, with the same scaled MAX21100+LIS3MDL data source. This is within the expected 90 +/- 1 degree ideal response given the accuracy with which I can manually place the breadboard on the desk. 
 
