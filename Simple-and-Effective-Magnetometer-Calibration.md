@@ -19,15 +19,19 @@ This data was taken by spewing properly-scaled (mG) Mx, My, and Mz values to my 
      Serial.println("Mag Calibration: Wave device in a figure eight until done!");
      delay(4000);
   
-     sample_count = 128;
-     for(ii = 0; ii < sample_count; ii++) {
-     MPU9250readMagData(mag_temp);  // Read the mag data   
-     for (int jj = 0; jj < 3; jj++) {
+    // shoot for ~fifteen seconds of mag data
+    if(MPU9250Mmode == 0x02) sample_count = 128;  // at 8 Hz ODR, new mag data is available every 125 ms
+    if(MPU9250Mmode == 0x06) sample_count = 1500;  // at 100 Hz ODR, new mag data is available every 10 ms
+    for(ii = 0; ii < sample_count; ii++) {
+    MPU9250readMagData(mag_temp);  // Read the mag data   
+    for (int jj = 0; jj < 3; jj++) {
       if(mag_temp[jj] > mag_max[jj]) mag_max[jj] = mag_temp[jj];
       if(mag_temp[jj] < mag_min[jj]) mag_min[jj] = mag_temp[jj];
-     }
-     delay(135);  // at 8 Hz ODR, new mag data is available every 125 ms
-     }
+    }
+    if(MPU9250Mmode == 0x02) delay(135);  // at 8 Hz ODR, new mag data is available every 125 ms
+    if(MPU9250Mmode == 0x06) delay(12);  // at 100 Hz ODR, new mag data is available every 10 ms
+    }
+
 
     // Get hard iron correction
      mag_bias[0]  = (mag_max[0] + mag_min[0])/2;  // get average x mag bias in counts
