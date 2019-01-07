@@ -1,1 +1,0 @@
-what is the difference between 2000hz and 243hz  filter update rate ?
