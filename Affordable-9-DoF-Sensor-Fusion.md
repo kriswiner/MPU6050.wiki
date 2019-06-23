@@ -1,6 +1,6 @@
 For the individual maker, the last few years have seen a revolution in inertial motion sensing technology (Inertial Motion Units or IMUs) that consists of three components: the availability of inexpensive gyroscope/accelerometer/magnetometer sensors of high precision; the development of efficient and simple open-source 6- and 9-degrees-of-freedom (9 DoF) sensor fusion algorithms; and the availability of small, fast, and inexpensive microcontrollers. The combination of these three elements allows the creation of devices that can track absolute orientation with respect to a fixed Earth frame of reference with high accuracy in a very small package and for less than twenty dollars. My intention here is to explore this new world, demonstrate the kind of performance one can easily achieve, and illustrate some of the limitations too. I will start with the [MPU-6050](http://www.invensense.com/products/motion-tracking/6-axis/mpu-6050/).
 
-![](http://playground.arduino.cc/uploads/Main/mpu-6050.jpg)
+![](https://playground.arduino.cc/uploads/Main/mpu-6050/index.jpg)
 
 _**GY-521 Breakout Board** with the MPU-6050 showing the Invensense MPU-6050 front and center (made in March (11th week of) 2012), the KB33 voltage regulator, and 2200 Ohm pull-up resistors on the SDA and SDL lines, which are broken out along with power and ground pins, auxiliary I2C lines, an address pin, and an interrupt pin._
 
